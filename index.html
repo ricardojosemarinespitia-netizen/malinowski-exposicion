@@ -967,7 +967,7 @@ var Wy=Uint8Array,qy=Uint16Array,Xy=Int32Array,jy=new Wy([0,0,0,0,0,0,0,0,1,1,1,
 </section>
 
 <!-- ===== 2.1 LÍNEA DE TIEMPO ===== -->
-<section class="slide" data-sec="2" data-t="40" data-picks="l:1914,l:1915,l:1922,l:1927,l:1930,l:1942">
+<section class="slide" data-sec="2" data-t="50" data-picks="l:1914,l:1915,l:1922,l:1927,l:1930,l:1942">
   <div class="ceja">02 · Acontecimientos importantes</div>
   <h2>Siete fechas para entender su obra</h2>
   <div style="position:relative;margin-top:70px;height:150px">
@@ -986,7 +986,7 @@ var Wy=Uint8Array,qy=Uint16Array,Xy=Int32Array,jy=new Wy([0,0,0,0,0,0,0,0,1,1,1,
 </section>
 
 <!-- ===== 2.2 ATRAPADO POR LA GUERRA ===== -->
-<section class="slide osc" data-sec="2" data-t="40" data-picks="g:1914,g:1915,g:1918" data-hud="osc">
+<section class="slide osc" data-sec="2" data-t="60" data-picks="g:1914,g:1915,g:1918" data-hud="osc">
   <div class="ceja">02 · Acontecimientos importantes</div>
   <h2>La guerra le regaló su mejor investigación</h2>
   <div class="fila crece" style="margin-top:34px;gap:40px">
@@ -1011,7 +1011,7 @@ var Wy=Uint8Array,qy=Uint16Array,Xy=Int32Array,jy=new Wy([0,0,0,0,0,0,0,0,1,1,1,
 </section>
 
 <!-- ===== 2.3 ESCUELA DE LONDRES ===== -->
-<section class="slide" data-sec="2" data-t="60" data-picks="e:firth,e:ep,e:fortes,e:leach,e:kenyatta">
+<section class="slide" data-sec="2" data-t="70" data-picks="e:firth,e:ep,e:fortes,e:leach,e:kenyatta">
   <div class="ceja">02 · Acontecimientos importantes</div>
   <h2>De su seminario salió una escuela</h2>
   <p class="lead mt" style="max-width:1650px">Un árbol de parentesco académico: desde la cátedra de Londres formó a quienes después renovarían la antropología.</p>
@@ -1036,15 +1036,6 @@ var Wy=Uint8Array,qy=Uint16Array,Xy=Int32Array,jy=new Wy([0,0,0,0,0,0,0,0,1,1,1,
   </div>
 </section>
 
-<!-- ===== JUEGO A: ORDENA SU VIDA ===== -->
-<section class="slide" data-sec="2" data-t="40" id="jgA">
-  <div class="ceja">02 · Juego rápido</div>
-  <h2>Ordena su vida: ¿qué pasó primero?</h2>
-  <p class="lead mt" style="max-width:1500px">Toca siempre el hecho que ocurrió <b class="acc">más temprano</b>. Si aciertas, sube a la línea.</p>
-  <div class="jg-linea" id="jaLinea"></div>
-  <div class="jg-fichas" id="jaFichas"></div>
-  <p class="mono" id="jaMsg" style="margin-top:20px;font-size:28px">Quedan 5 hechos por ordenar</p>
-</section>
 <!-- ===== 3.1 ESTANTE ===== -->
 <section class="slide osc" data-sec="3" data-t="60" data-picks="b:1,b:2,b:3,b:4,b:5" data-hud="osc">
   <div class="ceja">03 · Obras más importantes</div>
@@ -1598,14 +1589,6 @@ const h0=parseInt(location.hash.slice(1));go(isNaN(h0)?0:h0-1);
 <script>
 (function(){
 const $=s=>document.querySelector(s);
-/* A */
-const ev=[['1884','Nace en Cracovia, Polonia'],['1910','Llega a la London School of Economics'],['1914','Viaja a Australia y estalla la guerra'],['1922','Publica «Los argonautas del Pacífico occidental»'],['1942','Muere en New Haven, Estados Unidos']];
-let n=0;const L=$('#jaLinea'),F=$('#jaFichas'),M=$('#jaMsg');
-function jaInit(){n=0;L.innerHTML=ev.map(()=>'<div class="jg-slot"></div>').join('');F.innerHTML='';
- [...ev.keys()].sort(()=>Math.random()-.5).forEach(i=>{const b=document.createElement('button');b.className='jg-ficha';b.textContent=ev[i][1];b.onclick=e=>{e.stopPropagation();
-  if(i===n){const s=L.children[n];s.className='jg-slot ok';s.innerHTML='<b>'+ev[i][0]+'</b>'+ev[i][1];b.remove();n++;M.textContent=n===5?'¡Perfecto! Toca la línea para volver a jugar':'Quedan '+(5-n)+' hechos por ordenar'}
-  else{b.classList.add('jg-mal');setTimeout(()=>b.classList.remove('jg-mal'),500)}};F.appendChild(b)});M.textContent='Quedan 5 hechos por ordenar'}
-L.onclick=e=>{e.stopPropagation();if(n===5)jaInit()};jaInit();
 /* B */
 const par=[['Nutrición','Economía y alimentación'],['Reproducción','Familia y parentesco'],['Seguridad','Normas y ley'],['Crecimiento','Educación'],['Relajación','Fiestas y juegos']];
 let sel=null,ok=0;const BL=$('#jbL'),BR=$('#jbR'),BM=$('#jbMsg');
